@@ -80,7 +80,7 @@ final class Reader: NSObject {
         guard let code = key else { return }
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-            DispatchQueue.global().async { self.probe() }
+            DispatchQueue.global().async { reader.probe() }
             return noErr
         }, 1, &spec, nil, nil)
         var reference: EventHotKeyRef?
