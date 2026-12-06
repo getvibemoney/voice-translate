@@ -78,7 +78,7 @@
     "voice-translate-indicator.exe",
     "voice-translate-speech.exe",
     "voice-translate-tray.exe",
-    "*/csc.exe",
+    "*/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
     "/usr/bin/swiftc",
     "*/voice-translate-selection",
     "*/voice-translate-ocr",

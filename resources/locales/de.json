@@ -191,6 +191,7 @@
   "notice.saved": "Gespeichert",
   "notice.savedLater": "Gespeichert. Gilt nach der Aufnahme.",
   "notice.alreadyRunning": "Läuft bereits: Das Symbol finden Sie im Infobereich.",
+  "notice.keyFileOpen": "Der Zugriff auf die Schlüsseldatei der Übersetzung konnte nicht beschränkt werden: Andere Konten auf diesem PC können sie lesen.",
   "notice.firstRun": "Erster Start: Einrichtung…",
   "notice.starting": "Übersetzer wird gestartet…",
   "notice.downloadServer": "llama.cpp wird heruntergeladen (ca. 35 MB), nur dieses eine Mal…",

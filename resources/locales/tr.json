@@ -191,6 +191,7 @@
   "notice.saved": "Kaydedildi",
   "notice.savedLater": "Kaydedildi. Kayıttan sonra uygulanır.",
   "notice.alreadyRunning": "Zaten çalışıyor: simgeyi tepside arayın.",
+  "notice.keyFileOpen": "Çeviri anahtarı dosyasına erişim kısıtlanamadı: bu bilgisayardaki diğer hesaplar onu okuyabilir.",
   "notice.firstRun": "İlk açılış: ayarlanıyor…",
   "notice.starting": "Çevirmen başlatılıyor…",
   "notice.downloadServer": "llama.cpp indiriliyor (yaklaşık 35 MB), yalnızca bu bir kez…",

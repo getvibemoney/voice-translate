@@ -191,6 +191,7 @@
   "notice.saved": "נשמר",
   "notice.savedLater": "נשמר. יחול אחרי ההקלטה.",
   "notice.alreadyRunning": "כבר פועל: חפשו את הסמל במגש המערכת.",
+  "notice.keyFileOpen": "לא ניתן להגביל את הגישה לקובץ מפתח התרגום: חשבונות אחרים במחשב זה עלולים לקרוא אותו.",
   "notice.firstRun": "הפעלה ראשונה: מגדיר…",
   "notice.starting": "מפעיל את המתרגם…",
   "notice.downloadServer": "מוריד את llama.cpp (כ־35 MB), רק הפעם…",

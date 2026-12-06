@@ -191,6 +191,7 @@
   "notice.saved": "已保存",
   "notice.savedLater": "已保存。将在录音结束后生效。",
   "notice.alreadyRunning": "应用已在运行：请查看托盘图标。",
+  "notice.keyFileOpen": "无法限制翻译密钥文件的访问权限：此电脑上的其他账户可能会读取它。",
   "notice.firstRun": "首次启动：正在设置…",
   "notice.starting": "正在启动翻译器…",
   "notice.downloadServer": "正在下载 llama.cpp（约 35 MB），仅需一次…",

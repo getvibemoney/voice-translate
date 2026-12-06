@@ -191,6 +191,7 @@
   "notice.saved": "Uloženo",
   "notice.savedLater": "Uloženo. Projeví se po nahrávání.",
   "notice.alreadyRunning": "Už běží: hledejte ikonu v oznamovací oblasti.",
+  "notice.keyFileOpen": "Přístup k souboru klíče překladu nelze omezit: ostatní účty na tomto PC jej mohou číst.",
   "notice.firstRun": "První spuštění: nastavuji…",
   "notice.starting": "Spouštím překladač…",
   "notice.downloadServer": "Stahuji llama.cpp (asi 35 MB), jen jednou…",

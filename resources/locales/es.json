@@ -191,6 +191,7 @@
   "notice.saved": "Guardado",
   "notice.savedLater": "Guardado. Se aplica tras la grabación.",
   "notice.alreadyRunning": "Ya se está ejecutando: busca el icono en la bandeja del sistema.",
+  "notice.keyFileOpen": "No se pudo restringir el acceso al archivo de clave de traducción: otras cuentas de este PC pueden leerlo.",
   "notice.firstRun": "Primer inicio: configurando…",
   "notice.starting": "Iniciando el traductor…",
   "notice.downloadServer": "Descargando llama.cpp (unos 35 MB), solo esta vez…",

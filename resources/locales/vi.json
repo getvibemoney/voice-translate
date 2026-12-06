@@ -191,6 +191,7 @@
   "notice.saved": "Đã lưu",
   "notice.savedLater": "Đã lưu. Sẽ áp dụng sau khi ghi âm xong.",
   "notice.alreadyRunning": "Ứng dụng đang chạy: hãy tìm biểu tượng ở khay hệ thống.",
+  "notice.keyFileOpen": "Không thể giới hạn quyền truy cập tệp khóa dịch: các tài khoản khác trên máy này có thể đọc được.",
   "notice.firstRun": "Lần khởi động đầu tiên: đang thiết lập…",
   "notice.starting": "Đang khởi động trình dịch…",
   "notice.downloadServer": "Đang tải llama.cpp (khoảng 35 MB), chỉ một lần…",

@@ -348,7 +348,7 @@ function renderPluginList() {
                 link.type = 'button';
                 link.addEventListener('click', function() {
                     if (installerFor(manifest)) autosave(function() { return installPlugin(manifest); });
-                    else Neutralino.os.open(manifest.homepage);
+                    else openLink(manifest.homepage);
                 });
             }
         }
@@ -553,7 +553,7 @@ function renderLinks() {
         row.appendChild(element('b', '', t('app.link.' + link.id)));
         open.type = 'button';
         open.appendChild(element('span', '', t('common.open')));
-        open.addEventListener('click', function() { Neutralino.os.open(link.url); });
+        open.addEventListener('click', function() { openLink(link.url); });
         row.appendChild(open);
         byId('appInfo').appendChild(row);
     });

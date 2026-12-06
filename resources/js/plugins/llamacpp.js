@@ -36,7 +36,10 @@
         plugin.apiKey = key;
         // The profile folder may be open to other accounts of this computer.
         if (NL_OS === 'Windows') {
-            await run('icacls.exe', [keyFile, '/inheritance:r', '/grant:r', await Neutralino.os.getEnv('USERNAME') + ':F'], { ignoreExitCode: true });
+            var restricted = await run('icacls.exe', [keyFile, '/inheritance:r', '/grant:r', await Neutralino.os.getEnv('USERNAME') + ':F'], { ignoreExitCode: true });
+            if (restricted.exitCode !== 0) {
+                try { await Neutralino.os.showNotification('Voice Translate', t('notice.keyFileOpen'), 'WARNING'); } catch (_) {}
+            }
         }
     }
 

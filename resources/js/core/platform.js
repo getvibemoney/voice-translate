@@ -188,7 +188,7 @@ async function download(url, expectedHash, file) {
     var directory = parentPath(file);
     if (!await exists(directory)) await Neutralino.filesystem.createDirectory(directory);
     var partial = file + '.part';
-    await run(NL_OS === 'Windows' ? 'curl.exe' : 'curl', ['-fLsS', '-C', '-', '-o', partial, url], {
+    await run(NL_OS === 'Windows' ? 'curl.exe' : 'curl', ['-fLsS', '--proto', '=https', '--proto-redir', '=https', '-C', '-', '-o', partial, url], {
         timeoutMs: DOWNLOAD_TIMEOUT_MS
     });
     if (await sha256(partial) !== expectedHash) {
@@ -196,6 +196,11 @@ async function download(url, expectedHash, file) {
         throw new Error(t('error.checksum', { url: url }));
     }
     await Neutralino.filesystem.move(partial, file);
+}
+
+/* Links from manifests and the profile open in the browser only when they are https. */
+function openLink(url) {
+    if (String(url || '').toLowerCase().startsWith('https://')) return Neutralino.os.open(url);
 }
 
 async function exists(path) {

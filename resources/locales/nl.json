@@ -191,6 +191,7 @@
   "notice.saved": "Opgeslagen",
   "notice.savedLater": "Opgeslagen. Wordt na de opname toegepast.",
   "notice.alreadyRunning": "Draait al: zoek het pictogram in het systeemvak.",
+  "notice.keyFileOpen": "De toegang tot het sleutelbestand voor vertaling kon niet worden beperkt: andere accounts op deze pc kunnen het lezen.",
   "notice.firstRun": "Eerste start: instellen…",
   "notice.starting": "Vertaler starten…",
   "notice.downloadServer": "llama.cpp downloaden (ongeveer 35 MB), slechts één keer…",

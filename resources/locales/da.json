@@ -191,6 +191,7 @@
   "notice.saved": "Gemt",
   "notice.savedLater": "Gemt. Gælder efter optagelsen.",
   "notice.alreadyRunning": "Kører allerede: kig efter ikonet i systembakken.",
+  "notice.keyFileOpen": "Adgangen til nøglefilen til oversættelse kunne ikke begrænses: andre konti på denne pc kan læse den.",
   "notice.firstRun": "Første start: sætter op…",
   "notice.starting": "Starter oversætteren…",
   "notice.downloadServer": "Downloader llama.cpp (ca. 35 MB), kun denne ene gang…",

@@ -191,6 +191,7 @@
   "notice.saved": "Zapisano",
   "notice.savedLater": "Zapisano. Zadziała po nagraniu.",
   "notice.alreadyRunning": "Już uruchomiono: poszukaj ikony w zasobniku.",
+  "notice.keyFileOpen": "Nie udało się ograniczyć dostępu do pliku klucza tłumaczenia: inne konta na tym komputerze mogą go odczytać.",
   "notice.firstRun": "Pierwsze uruchomienie: konfiguruję…",
   "notice.starting": "Uruchamiam tłumacza…",
   "notice.downloadServer": "Pobieram llama.cpp (ok. 35 MB), tylko ten jeden raz…",

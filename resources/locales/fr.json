@@ -191,6 +191,7 @@
   "notice.saved": "Enregistré",
   "notice.savedLater": "Enregistré. S’applique après l’enregistrement.",
   "notice.alreadyRunning": "Déjà en cours : cherchez l’icône dans la zone de notification.",
+  "notice.keyFileOpen": "Impossible de restreindre l'accès au fichier de clé de traduction : d'autres comptes de ce PC peuvent le lire.",
   "notice.firstRun": "Premier lancement : configuration…",
   "notice.starting": "Démarrage du traducteur…",
   "notice.downloadServer": "Téléchargement de llama.cpp (environ 35 Mo), une seule fois…",

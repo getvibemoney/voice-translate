@@ -191,6 +191,7 @@
   "notice.saved": "Salvo",
   "notice.savedLater": "Salvo. Vale depois da gravação.",
   "notice.alreadyRunning": "Já está em execução: procure o ícone na bandeja do sistema.",
+  "notice.keyFileOpen": "Não foi possível restringir o acesso ao arquivo de chave de tradução: outras contas deste PC podem lê-lo.",
   "notice.firstRun": "Primeira execução: configurando…",
   "notice.starting": "Iniciando o tradutor…",
   "notice.downloadServer": "Baixando o llama.cpp (cerca de 35 MB), só desta vez…",

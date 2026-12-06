@@ -191,6 +191,7 @@
   "notice.saved": "Salvato",
   "notice.savedLater": "Salvato. Vale dopo la registrazione.",
   "notice.alreadyRunning": "Già in esecuzione: cerca l’icona nell’area di notifica.",
+  "notice.keyFileOpen": "Impossibile limitare l'accesso al file della chiave di traduzione: altri account di questo PC possono leggerlo.",
   "notice.firstRun": "Primo avvio: configurazione…",
   "notice.starting": "Avvio del traduttore…",
   "notice.downloadServer": "Download di llama.cpp (circa 35 MB), solo questa volta…",

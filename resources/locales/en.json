@@ -191,6 +191,7 @@
   "notice.saved": "Saved",
   "notice.savedLater": "Saved. It applies after the recording.",
   "notice.alreadyRunning": "Already running: look for the icon in the tray.",
+  "notice.keyFileOpen": "Could not restrict access to the translation key file: other accounts on this PC may read it.",
   "notice.firstRun": "First launch: setting up…",
   "notice.starting": "Starting the translator…",
   "notice.downloadServer": "Downloading llama.cpp (about 35 MB), just this once…",

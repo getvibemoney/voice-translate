@@ -191,6 +191,7 @@
   "notice.saved": "Sparat",
   "notice.savedLater": "Sparat. Gäller efter inspelningen.",
   "notice.alreadyRunning": "Körs redan: leta efter ikonen i systemfältet.",
+  "notice.keyFileOpen": "Åtkomsten till nyckelfilen för översättning kunde inte begränsas: andra konton på datorn kan läsa den.",
   "notice.firstRun": "Första start: ställer in…",
   "notice.starting": "Startar översättaren…",
   "notice.downloadServer": "Laddar ner llama.cpp (cirka 35 MB), bara den här gången…",

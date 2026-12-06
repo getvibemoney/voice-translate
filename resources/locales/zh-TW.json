@@ -191,6 +191,7 @@
   "notice.saved": "已儲存",
   "notice.savedLater": "已儲存。將在錄音結束後生效。",
   "notice.alreadyRunning": "應用程式已在執行：請查看系統匣圖示。",
+  "notice.keyFileOpen": "無法限制翻譯金鑰檔案的存取權限：這台電腦上的其他帳戶可能會讀取它。",
   "notice.firstRun": "首次啟動：設定中…",
   "notice.starting": "正在啟動翻譯器…",
   "notice.downloadServer": "正在下載 llama.cpp（約 35 MB），僅此一次…",

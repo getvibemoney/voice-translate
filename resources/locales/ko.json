@@ -191,6 +191,7 @@
   "notice.saved": "저장됨",
   "notice.savedLater": "저장했습니다. 녹음이 끝나면 적용됩니다.",
   "notice.alreadyRunning": "이미 실행 중입니다. 트레이의 아이콘을 확인하세요.",
+  "notice.keyFileOpen": "번역 키 파일에 대한 접근을 제한하지 못했습니다. 이 PC의 다른 계정이 읽을 수 있습니다.",
   "notice.firstRun": "처음 실행: 설정 중…",
   "notice.starting": "번역기를 시작하는 중…",
   "notice.downloadServer": "llama.cpp 다운로드 중(약 35 MB), 한 번만 필요합니다…",

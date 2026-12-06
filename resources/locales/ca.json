@@ -191,6 +191,7 @@
   "notice.saved": "Desat",
   "notice.savedLater": "Desat. S’aplica després de l’enregistrament.",
   "notice.alreadyRunning": "Ja s’està executant: busca la icona a la safata del sistema.",
+  "notice.keyFileOpen": "No s'ha pogut restringir l'accés al fitxer de clau de traducció: altres comptes d'aquest PC el poden llegir.",
   "notice.firstRun": "Primer inici: configurant…",
   "notice.starting": "Iniciant el traductor…",
   "notice.downloadServer": "Baixant llama.cpp (uns 35 MB), només aquesta vegada…",

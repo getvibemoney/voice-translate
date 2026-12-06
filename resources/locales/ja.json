@@ -191,6 +191,7 @@
   "notice.saved": "保存しました",
   "notice.savedLater": "保存しました。録音の後に反映されます。",
   "notice.alreadyRunning": "すでに起動しています。トレイのアイコンを確認してください。",
+  "notice.keyFileOpen": "翻訳キーファイルへのアクセスを制限できませんでした。この PC の他のアカウントが読み取れる可能性があります。",
   "notice.firstRun": "初回起動：セットアップ中…",
   "notice.starting": "翻訳エンジンを起動中…",
   "notice.downloadServer": "llama.cpp をダウンロード中（約 35 MB）。初回のみです…",

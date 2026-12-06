@@ -191,6 +191,7 @@
   "notice.saved": "Tersimpan",
   "notice.savedLater": "Tersimpan. Berlaku setelah perekaman.",
   "notice.alreadyRunning": "Sudah berjalan: cari ikonnya di baki sistem.",
+  "notice.keyFileOpen": "Akses ke file kunci terjemahan tidak dapat dibatasi: akun lain di PC ini mungkin dapat membacanya.",
   "notice.firstRun": "Peluncuran pertama: menyiapkan…",
   "notice.starting": "Memulai penerjemah…",
   "notice.downloadServer": "Mengunduh llama.cpp (sekitar 35 MB), hanya sekali ini…",
