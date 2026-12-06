@@ -44,7 +44,7 @@ jobs:
       - name: Checksums
         shell: pwsh
         run: Get-ChildItem dist/voice-translate -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { '{0}  {1}' -f $_.Hash, (Split-Path $_.Path -Leaf) } | Set-Content dist/voice-translate/SHA256SUMS.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: voice-translate-portable
           path: dist/voice-translate/
@@ -67,7 +67,7 @@ jobs:
           swiftc -O -o voice-translate-speech resources/integrations/speech/macos.swift
       - name: Package the app
         run: sh scripts/package-mac.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: voice-translate-macos
           path: dist/voice-translate/Voice-Translate-macOS.zip
