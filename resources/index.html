@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self' ws://127.0.0.1:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>Voice Translate</title>
+  <link rel="stylesheet" href="/compact.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 6h10M8 3v3c0 5-2 8-5 10M5 10c1 3 4 5 7 6M12 21l4.500-11L21 21M13.500 17.500h6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="i-plugin" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200L4 8M4 3v5h5M12 8v4l3 2"/></symbol>
+    <symbol id="i-about" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4.300L4 8M4 3v5h5M4 13a8 8 0 0 0 14.300 4.300L20 16M20 21v-5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M8 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8M16 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.500 2-6 5-6s5 2.500 5 6M12 20c0-3.500 2-6 5-6s5 2.500 5 6"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button id="menuButton" class="icon-button" type="button" data-t-aria="nav.menu" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <b id="pageTitle"></b>
+  </header>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <nav id="nav" class="nav" data-t-aria="nav.sections">
+    <div class="brand"><img class="mark" src="/icons/appIcon.png" alt=""><div><h1>Voice Translate</h1><p data-t="brand.tagline"></p></div></div>
+    <button class="nav-item active" type="button" data-page="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-t="nav.home"></span></button>
+    <button class="nav-item" type="button" data-page="translation"><svg aria-hidden="true"><use href="#i-translate"/></svg><span data-t="nav.translation"></span></button>
+    <button class="nav-item" type="button" data-page="recording"><svg aria-hidden="true"><use href="#i-mic"/></svg><span data-t="nav.recording"></span></button>
+    <button class="nav-item" type="button" data-page="model"><svg aria-hidden="true"><use href="#i-model"/></svg><span data-t="nav.model"></span></button>
+    <button class="nav-item" type="button" data-page="plugins"><svg aria-hidden="true"><use href="#i-plugin"/></svg><span data-t="nav.plugins"></span></button>
+    <button class="nav-item" type="button" data-page="app"><svg aria-hidden="true"><use href="#i-app"/></svg><span data-t="app.title"></span></button>
+    <button class="nav-item" type="button" data-page="history"><svg aria-hidden="true"><use href="#i-history"/></svg><span data-t="nav.history"></span></button>
+    <button class="nav-item" type="button" data-page="about"><svg aria-hidden="true"><use href="#i-about"/></svg><span data-t="nav.about"></span></button>
+  </nav>
+
+  <main class="content">
+    <section id="page-home" class="page">
+      <p class="intro" data-t="home.intro"></p>
+      <details id="statusBox" class="card fold" hidden>
+        <summary><span class="dot warn"></span><span id="statusTitle"></span></summary>
+        <div id="statusGrid" class="status-grid" data-t-aria="home.status"></div>
+      </details>
+      <h2 id="workModeTitle" class="group" data-t="recording.mode"></h2>
+      <div id="workModes" class="segments" role="radiogroup" data-t-aria="recording.mode"></div>
+      <h2 class="group" data-t="translation.languages"></h2>
+      <div class="card">
+        <div class="language-setting">
+          <div class="field">
+            <label for="sourceLanguageSelect" data-t="translation.source" data-help="translation.speechHint"></label>
+            <span class="select"><select id="sourceLanguageSelect"></select></span>
+          </div>
+          <span class="language-arrow" aria-hidden="true">→</span>
+          <div class="field">
+            <label for="targetLanguageSelect" data-t="translation.target"></label>
+            <span class="select"><select id="targetLanguageSelect"></select></span>
+          </div>
+        </div>
+      </div>
+      <small id="languageSupportHint" class="setting-note"></small>
+      <h2 class="group" data-t="home.voice"></h2>
+      <div class="card shortcut-card">
+        <div class="shortcut-row"><kbd id="shortcut">Ctrl + Shift + Space</kbd><span id="shortcutHint"></span></div>
+        <div id="dictateKeys" class="shortcut-row" hidden><kbd id="dictateShortcut"></kbd><span data-t="home.dictateHint" data-help="help.dictate"></span></div>
+        <details id="moreKeys" class="fold"><summary><span data-t="home.moreKeys"></span><em id="moreKeysCount" class="tag"></em></summary><div id="pluginKeys"></div></details>
+      </div>
+      <div id="actions" class="actions" data-t-aria="home.actions">
+        <button id="translateButton" class="button primary"><svg aria-hidden="true"><use href="#i-translate"/></svg><span data-t="home.translate"></span></button>
+        <button id="dictateButton" class="button ghost"><svg aria-hidden="true"><use href="#i-mic"/></svg><span data-t="home.dictate"></span></button>
+      </div>
+    </section>
+
+    <section id="page-translation" class="page" hidden>
+      <h2 class="group" data-t="translation.languages"></h2>
+      <div class="card">
+        <div class="setting model-setting">
+          <label for="selectionLanguageSelect"><b data-t="translation.selection" data-help="translation.selectionHint"></b></label>
+          <span class="select"><select id="selectionLanguageSelect"></select></span>
+        </div>
+      </div>
+      <h2 class="group" data-t="translation.style"></h2>
+      <div class="card style-setting">
+        <div class="field">
+          <label for="styleSelect" data-t="translation.stylePreset"></label>
+          <span class="select"><select id="styleSelect"></select></span>
+        </div>
+        <details class="field fold">
+          <summary><span data-t="translation.stylePrompt" data-help="translation.styleHint"></span><button id="styleResetButton" type="button" class="text-button" data-t="common.reset"></button></summary>
+          <textarea id="styleInput" rows="4" data-t-aria="translation.stylePrompt"></textarea>
+        </details>
+        <details id="styleKeysField" class="field fold" hidden>
+          <summary data-t="translation.styleKeys"></summary>
+          <div id="styleKeys"></div>
+        </details>
+      </div>
+      <details class="card fold test-fold">
+        <summary data-t="translation.test"></summary>
+        <div class="test-card">
+          <label for="testInput" data-t="workMode.name.text"></label>
+          <textarea id="testInput" rows="3" maxlength="2000"></textarea>
+          <button id="testButton" class="button secondary compact"><svg aria-hidden="true"><use href="#i-translate"/></svg><span data-t="common.translate"></span></button>
+          <output id="testOutput" aria-live="polite"></output>
+        </div>
+      </details>
+    </section>
+
+    <section id="page-recording" class="page" hidden>
+      <div id="dictationSettings">
+        <h2 class="group" data-t="recording.keys"></h2>
+        <div class="card">
+          <div class="setting model-setting">
+            <label for="dictationModeSelect"><b id="dictationModeLabel" data-t="recording.mode"></b></label>
+            <span class="select"><select id="dictationModeSelect"></select></span>
+          </div>
+          <div id="workModeKey" class="setting" hidden><b data-t="plugin.name.tray"></b></div>
+        </div>
+        <h2 class="group" data-t="recording.sound"></h2>
+        <div class="card">
+          <label class="setting switch-row">
+            <span><b data-t="recording.sounds" data-help="recording.soundsHint"></b></span>
+            <input id="dictationSoundsToggle" type="checkbox" role="switch">
+          </label>
+          <div id="dictationSoundField">
+            <div class="setting model-setting">
+              <label for="translateSoundSelect"><b data-t="recording.translateSound"></b></label>
+              <span class="select"><select id="translateSoundSelect"></select></span>
+            </div>
+            <div class="setting model-setting">
+              <label for="dictationSoundSelect"><b data-t="recording.dictateSound"></b></label>
+              <span class="select"><select id="dictationSoundSelect"></select></span>
+            </div>
+          </div>
+          <div class="setting model-setting">
+            <label for="dictationVolumeInput"><b data-t="recording.volume"></b></label>
+            <input id="dictationVolumeInput" type="range" min="0" max="100" step="5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-model" class="page" hidden>
+      <h2 class="group" data-t="model.title"></h2>
+      <div class="card">
+        <div class="setting model-setting">
+          <label for="modelSelect"><b data-t="nav.model" data-help="model.hint"></b></label>
+          <span class="select"><select id="modelSelect"></select></span>
+        </div>
+        <div class="setting"><span><b id="modelsFolder" data-t="model.add"></b></span><button class="button secondary compact" type="button" data-refresh><svg aria-hidden="true"><use href="#i-refresh"/></svg><span data-t="common.refresh"></span></button></div>
+      </div>
+      <h2 class="group" data-t="model.server"></h2>
+      <div class="card">
+        <div class="field">
+          <label for="serverArgsInput" data-t="model.serverArgs" data-help="model.serverArgsHint"></label>
+          <input id="serverArgsInput" type="text" spellcheck="false" placeholder="--threads 4 --sleep-idle-seconds 600">
+        </div>
+      </div>
+    </section>
+
+    <section id="page-plugins" class="page" hidden>
+      <div class="group-row"><h2 class="group" data-t="nav.plugins" data-help="plugins.hint"></h2><button class="button secondary compact" type="button" data-refresh><svg aria-hidden="true"><use href="#i-refresh"/></svg><span data-t="common.refresh"></span></button></div>
+      <div id="pluginList" class="card"></div>
+      <div id="ocrField">
+        <h2 class="group" data-t="plugins.ocr"></h2>
+        <div class="card">
+          <div class="field">
+            <label for="ocrCommandInput" data-t="plugins.ocrCommand" data-help="plugins.ocrHint"></label>
+            <input id="ocrCommandInput" type="text" spellcheck="false" placeholder="tesseract {image} stdout -l rus+eng">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-app" class="page" hidden>
+      <h2 class="group" data-t="app.general" data-help="app.trayHint"></h2>
+      <div class="card">
+        <div class="setting model-setting">
+          <label for="localeSelect"><b data-t="app.language"></b></label>
+          <span class="select"><select id="localeSelect"></select></span>
+        </div>
+        <div class="setting model-setting">
+          <label for="themeSelect"><b data-t="app.theme"></b></label>
+          <span class="select"><select id="themeSelect"></select></span>
+        </div>
+        <label class="setting switch-row">
+          <span><b data-t="app.autostart"></b></span>
+          <input id="autostartToggle" type="checkbox" role="switch">
+        </label>
+        <label class="setting switch-row">
+          <span><b data-t="app.autoPrepare" data-help="app.autoPrepareHint"></b></span>
+          <input id="autoPrepareToggle" type="checkbox" role="switch">
+        </label>
+        <label class="setting switch-row">
+          <span><b data-t="app.news"></b></span>
+          <input id="showNewsToggle" type="checkbox" role="switch">
+        </label>
+      </div>
+      <h2 class="group" data-t="app.folders"></h2>
+      <div class="card">
+        <div class="setting"><span><b data-t="app.dataFolder"></b><small id="dataFolder"></small></span><button class="button secondary compact" type="button" data-open="dataFolder"><span data-t="common.open"></span></button></div>
+        <div class="setting"><span><b data-t="app.logFolder"></b><small id="logFolder"></small></span><button class="button secondary compact" type="button" data-open="logFolder"><span data-t="common.open"></span></button></div>
+      </div>
+      <h2 class="group" data-t="nav.about"></h2>
+      <div id="appInfo" class="card">
+        <div class="setting"><b data-t="app.version"></b><small id="aboutVersion"></small></div>
+      </div>
+    </section>
+
+    <section id="page-history" class="page" hidden>
+      <div id="historyCard">
+        <h2 class="group" data-t="history.storage"></h2>
+        <div class="card">
+          <div class="setting model-setting">
+            <label for="historyKeepSelect"><b data-t="history.keep" data-help="history.keepHint"></b></label>
+            <span class="select"><select id="historyKeepSelect"></select></span>
+          </div>
+        </div>
+        <div class="group-row"><h2 class="group" data-t="history.entries" data-help="history.copyHint"></h2><button id="historyClear" class="button secondary compact" type="button"><span data-t="history.clear"></span></button></div>
+        <div class="card history-body">
+          <div id="historyList" class="history-list"><span class="empty" data-t="history.loading"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-about" class="page" hidden>
+      <div class="card">
+        <details class="fold" name="about">
+          <summary data-t="about.what"></summary>
+          <div class="about"><p data-t="about.whatText"></p><p data-t="about.howText"></p></div>
+        </details>
+        <details class="fold" name="about"><summary data-t="nav.translation"></summary><div id="features-translation"></div></details>
+        <details class="fold" name="about"><summary data-t="app.title"></summary><div id="features-app"></div></details>
+        <details class="fold" name="about">
+          <summary data-t="about.data"></summary>
+          <div id="features-data"></div>
+          <div class="about"><p data-t="about.dataText"></p><p data-t="about.serverText"></p></div>
+        </details>
+        <details class="fold" name="about">
+          <summary data-t="about.licenses"></summary>
+          <div class="about"><p data-t="about.licensesText"></p></div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div id="helpBubble" class="bubble" role="tooltip" hidden></div>
+  <dialog id="newsDialog" class="news">
+    <h2 id="newsTitle"></h2>
+    <div id="newsList" class="card"></div>
+    <button id="newsClose" class="button primary" type="button"><span data-t="news.ok"></span></button>
+  </dialog>
+  <dialog id="askDialog" class="news">
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <div class="actions">
+      <button id="askYes" class="button primary" type="button"><span data-t="common.yes"></span></button>
+      <button id="askNo" class="button ghost" type="button"><span data-t="common.no"></span></button>
+    </div>
+  </dialog>
+
+  <footer class="bar">
+    <span class="bar-status"><span id="barDot" class="dot"></span><span id="barModel"></span></span>
+  </footer>
+  <script src="/js/neutralino.js"></script>
+  <script src="/js/core/platform.js"></script>
+  <script src="/js/core/prompt.js"></script>
+  <script src="/js/core/plugins.js"></script>
+  <script src="/js/core/adapter.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

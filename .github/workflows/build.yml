@@ -1,0 +1,100 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Fetch Neutralino binaries
+        run: npx --yes @neutralinojs/neu@11.8.0 update
+      - name: Verify Neutralino binaries
+        shell: pwsh
+        run: |
+          $expected = @{
+            'bin/neutralino-win_x64.exe' = '1b3f87c0dd1b53015f8b33aae17ea2fa806cceba18afe2737b9f522438ed043d'
+            'bin/neutralino-mac_universal' = '14edc29d1d7452724073d1221e5ea0fa1d867f37ec9fed53428063562c648668'
+            'resources/js/neutralino.js' = '3b435cf313fbb92a7faaf18fb2dec94571903885b506c5ec378612843ddf7351'
+          }
+          foreach ($file in $expected.Keys) {
+            if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected[$file]) { throw "Hash mismatch: $file" }
+          }
+      - name: Set the EXE icon
+        run: |
+          npm install --prefix . --no-save --ignore-scripts rcedit@5.0.2
+          node_modules/rcedit/bin/rcedit-x64.exe bin/neutralino-win_x64.exe --set-icon resources/icons/appIcon.ico
+      - name: Validate
+        shell: pwsh
+        run: |
+          Get-Content resources/profiles/voice-translate.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content neutralino.config.json -Raw | ConvertFrom-Json | Out-Null
+          node --test tests/contract.test.js
+      - name: Build
+        run: npx --yes @neutralinojs/neu@11.8.0 build --release --embed-resources
+      - name: Checksums
+        shell: pwsh
+        run: Get-ChildItem dist/voice-translate -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { '{0}  {1}' -f $_.Hash, (Split-Path $_.Path -Leaf) } | Set-Content dist/voice-translate/SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: voice-translate-portable
+          path: dist/voice-translate/
+
+  macos:
+    needs: portable
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: voice-translate-portable
+          path: dist/voice-translate
+      - name: Compile adapters
+        run: |
+          swiftc -O -o voice-translate-selection resources/integrations/selection/macos.swift
+          swiftc -O -o voice-translate-ocr resources/integrations/ocr/macos.swift
+          swiftc -O -o voice-translate-audit resources/integrations/audit/macos.swift
+          swiftc -O -o voice-translate-indicator resources/integrations/indicator/macos.swift
+          swiftc -O -o voice-translate-speech resources/integrations/speech/macos.swift
+      - name: Package the app
+        run: sh scripts/package-mac.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: voice-translate-macos
+          path: dist/voice-translate/Voice-Translate-macOS.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [portable, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: voice-translate-portable
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: voice-translate-macos
+          path: dist
+      - name: Release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          rm -f ./*linux* ./*mac_*
+          sed -i '/linux/d;/mac_/d' SHA256SUMS.txt
+          sha256sum Voice-Translate-macOS.zip >> SHA256SUMS.txt
+          gh release create "$TAG" --repo "$REPO" --generate-notes ./*

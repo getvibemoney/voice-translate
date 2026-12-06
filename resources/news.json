@@ -1,0 +1,18 @@
+{
+  "groups": ["translation", "app", "data"],
+  "newItems": 3,
+  "features": [
+    { "id": "voice", "group": "translation", "icon": "mic", "since": "1.0.0" },
+    { "id": "selection", "group": "translation", "icon": "select", "since": "1.0.0" },
+    { "id": "ocr", "group": "translation", "icon": "scan", "since": "1.0.0" },
+    { "id": "styles", "group": "translation", "icon": "translate", "since": "1.0.0" },
+    { "id": "offline", "group": "data", "icon": "home", "since": "1.0.0" },
+    { "id": "languages", "group": "app", "icon": "about", "since": "1.0.0" },
+    { "id": "conversation", "group": "translation", "icon": "people", "since": "1.2.0" },
+    { "id": "help", "group": "app", "icon": "about", "since": "1.1.0" },
+    { "id": "themes", "group": "app", "icon": "app", "since": "1.1.0" },
+    { "id": "autosave", "group": "data", "icon": "check", "since": "1.1.0" },
+    { "id": "clearHistory", "group": "data", "icon": "history", "since": "1.1.0" },
+    { "id": "tray", "group": "app", "icon": "app", "since": "1.2.0" }
+  ]
+}
